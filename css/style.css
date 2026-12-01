@@ -69,8 +69,11 @@ svg{fill:currentColor}
 .bar a.on{background:var(--state);color:var(--accent)}
 .mode-btn,.burger{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:50%;transition:background-color .2s var(--ease)}
 .mode{width:20px;height:20px;color:#48525c}
-.mode .svg-2,.dark-mode .mode .svg-1{display:none}
-.dark-mode .mode .svg-2{display:block}
+.mode path{transform-box:fill-box;transform-origin:center;transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.mode .svg-1{opacity:1}
+.mode .svg-2{opacity:0;transform:rotate(-90deg) scale(.5)}
+.dark-mode .mode .svg-1{opacity:0;transform:rotate(90deg) scale(.5)}
+.dark-mode .mode .svg-2{opacity:1;transform:none}
 .dark-mode .mode{color:#fefefe}
 .burger{display:none}
 .burger span{display:block;width:20px;height:20px;padding:3px 0}
