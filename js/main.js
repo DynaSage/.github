@@ -257,13 +257,12 @@
       var two = function (n) { return (n < 10 ? '0' : '') + n; }, month = d.getFullYear() + '-' + two(d.getMonth() + 1);
       return '&month=' + month + '&date=' + month + '-' + two(d.getDate());
     };
-    when(cal, '500px 0px', function () {
-      frame = document.createElement('iframe');
-      frame.title = 'Book an appointment';
-      frame.onload = function () { cal.classList.add('ready'); };
-      frame.src = cal.getAttribute('data-url') + '?embed_domain=' + encodeURIComponent(location.host || 'www.dynasage.com') + '&embed_type=Inline&hide_landing_page_details=1&hide_gdpr_banner=1' + day();
-      cal.appendChild(frame);
-    });
+    frame = document.createElement('iframe');
+    frame.title = 'Book an appointment';
+    frame.loading = 'eager';
+    frame.onload = function () { cal.classList.add('ready'); };
+    frame.src = cal.getAttribute('data-url') + '?embed_domain=' + encodeURIComponent(location.host || 'www.dynasage.com') + '&embed_type=Inline&hide_landing_page_details=1&hide_gdpr_banner=1' + day();
+    cal.appendChild(frame);
     window.addEventListener('message', function (e) { /* it tells how tall it is */
       if (!frame || e.origin !== 'https://calendly.com' || e.source !== frame.contentWindow || !e.data || e.data.event !== 'calendly.page_height') return;
       var h = parseInt(e.data.payload && e.data.payload.height, 10);
