@@ -257,17 +257,47 @@
       var two = function (n) { return (n < 10 ? '0' : '') + n; }, month = d.getFullYear() + '-' + two(d.getMonth() + 1);
       return '&month=' + month + '&date=' + month + '-' + two(d.getDate());
     };
-    frame = document.createElement('iframe');
-    frame.title = 'Book an appointment';
-    frame.loading = 'eager';
-    frame.onload = function () { cal.classList.add('ready'); };
-    frame.src = cal.getAttribute('data-url') + '?embed_domain=' + encodeURIComponent(location.host || 'www.dynasage.com') + '&embed_type=Inline&hide_landing_page_details=1&hide_gdpr_banner=1' + day();
-    cal.appendChild(frame);
-    window.addEventListener('message', function (e) { /* it tells how tall it is */
-      if (!frame || e.origin !== 'https://calendly.com' || e.source !== frame.contentWindow || !e.data || e.data.event !== 'calendly.page_height') return;
+    window.addEventListener('message', function (e) {
+      if (!frame || e.origin !== 'https://calendly.com' || e.source !== frame.contentWindow || !e.data) return;
+      if (e.data.event === 'calendly.event_type_viewed') cal.classList.add('ready');
+      if (e.data.event !== 'calendly.page_height') return;
       var h = parseInt(e.data.payload && e.data.payload.height, 10);
       if (h > 300 && h < 3000) { tall = h; high = Math.max(high, h); frame.style.height = high + 'px'; clearTimeout(settle); settle = setTimeout(fit, 200); }
     });
+    var started = false, script = $('#calendly-widget');
+    function initCalendly() {
+      if (started) return;
+      started = true;
+      if (!window.Calendly || typeof window.Calendly.initInlineWidget !== 'function') {
+        cal.classList.add('error');
+        console.error('Calendly widget API did not initialize.');
+        return;
+      }
+      window.Calendly.initInlineWidget({
+        url: cal.getAttribute('data-url') + '?embed_domain=' + encodeURIComponent(location.host || 'www.dynasage.com') + '&hide_landing_page_details=1&hide_gdpr_banner=1' + day(),
+        parentElement: cal,
+        resize: true
+      });
+      frame = $('iframe', cal);
+      if (!frame) {
+        cal.classList.add('error');
+        console.error('Calendly did not create its booking frame.');
+        return;
+      }
+      frame.title = 'Book an appointment';
+      frame.loading = 'eager';
+    }
+    if (window.Calendly && typeof window.Calendly.initInlineWidget === 'function') initCalendly();
+    else if (script) {
+      script.addEventListener('load', initCalendly, { once: true });
+      script.addEventListener('error', function () {
+        cal.classList.add('error');
+        console.error('Calendly widget script failed to load.');
+      }, { once: true });
+    } else {
+      cal.classList.add('error');
+      console.error('Calendly widget script is missing.');
+    }
     window.addEventListener('resize', function () {
       var w = cal.clientWidth, k = w >= 1130 ? 3 : w >= 900 ? 2 : 1;
       if (kind && k !== kind && frame) { frame.style.height = cal.style.height = frame.style.transform = ''; tall = high = 0; } /* another layout: it measures itself afresh */
