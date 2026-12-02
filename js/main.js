@@ -199,16 +199,21 @@
   /* testimonials: swipe, arrows or dots */
   var track = $('.quotes-track');
   if (track) {
-    var slides = $$('.quote', track), dots = $$('.dots button'), at = 0;
+    var slides = $$('.quote', track), dots = $$('.dots button'), at = 0, autoTimer, paused = false;
     var go = function (i) { at = (i + slides.length) % slides.length; track.scrollTo({ left: at * track.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' }); mark(); };
     var mark = function () {
       dots.forEach(function (d, i) { d.classList.toggle('on', i === at); if (i === at) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
       slides.forEach(function (s, i) { s.setAttribute('aria-hidden', i !== at); });
     };
+    var schedule = function () {
+      clearTimeout(autoTimer);
+      if (calm.matches || document.hidden || paused || slides.length < 2) return;
+      autoTimer = setTimeout(function () { go(at + 1); schedule(); }, 9000);
+    };
     var wait;
     track.addEventListener('scroll', function () {
       clearTimeout(wait);
-      wait = setTimeout(function () { var i = Math.round(track.scrollLeft / track.clientWidth); if (i !== at) { at = i; mark(); } }, 90);
+      wait = setTimeout(function () { var i = Math.round(track.scrollLeft / track.clientWidth); if (i !== at) { at = i; mark(); } schedule(); }, 90);
     }, { passive: true });
     track.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(at + (e.key === 'ArrowRight' ? 1 : -1)); }
@@ -217,7 +222,13 @@
     $('.side.next').addEventListener('click', function () { go(at + 1); });
     dots.forEach(function (d, i) { d.addEventListener('click', function () { go(i); }); });
     window.addEventListener('resize', function () { track.scrollTo({ left: at * track.clientWidth, behavior: 'auto' }); });
+    $('.quotes').addEventListener('mouseenter', function () { paused = true; schedule(); });
+    $('.quotes').addEventListener('mouseleave', function () { paused = false; schedule(); });
+    $('.quotes').addEventListener('focusin', function () { paused = true; schedule(); });
+    $('.quotes').addEventListener('focusout', function (e) { if (!e.currentTarget.contains(e.relatedTarget)) { paused = false; schedule(); } });
+    document.addEventListener('visibilitychange', schedule);
     mark();
+    schedule();
   }
 
   /* the booking calendar; loaded when it comes near (its colors are set in the stylesheet).
