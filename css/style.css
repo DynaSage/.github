@@ -254,7 +254,7 @@ h2{font-size:clamp(22px,2.4vw,30px);line-height:1.25;text-wrap:balance}
 .bottom svg{width:20px;height:20px}
 .bottom :focus-visible{outline-offset:-5px}
 .svg-c{fill:var(--accent)}
-.toast{position:fixed;z-index:80;left:24px;bottom:20px;padding:13px 24px;border-radius:10px;background:#323232;color:rgba(255,255,255,.8);font-size:14px;line-height:1.4;box-shadow:0 10px 40px rgba(30,30,30,.08);opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility 0s .25s}
+.toast{position:fixed;z-index:80;left:24px;bottom:20px;padding:13px 24px;border-radius:12px;background:#323232;color:rgba(255,255,255,.8);font-size:14px;line-height:1.4;box-shadow:0 10px 40px rgba(30,30,30,.08);opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility 0s .25s}
 .toast.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease),transform .25s var(--ease)}
 
 /* ---- preloader: the blog's ---- */
