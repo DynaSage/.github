@@ -362,10 +362,3 @@ h2{font-size:clamp(22px,2.4vw,30px);line-height:1.25;text-wrap:balance}
 .tip.show{opacity:1;transition:opacity .15s var(--ease),transform .12s var(--ease)}
 @media (prefers-reduced-transparency:reduce){.tip{background:#fefefe;-webkit-backdrop-filter:none;backdrop-filter:none}.dark-mode .tip{background:#3a3a3d}.hero-soc .soc span{background:#3a3a3d;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media print{#preloader,.header,.bottom,.top,.cal,.news,.scroll{display:none!important}.can-rise [data-rise]{opacity:1}}
-
-/* dark mode: cards (#2d2d30) sit on a page of almost the same tone, so they get a hairline edge and a
-   deeper shadow (as on blog.dynasage.com); the green hover glow is restated after them */
-.dark-mode .card,.dark-mode .cal{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 6px 18px 0 rgba(0,0,0,.45)}
-.dark-mode .header{box-shadow:0 1px 0 0 rgba(255,255,255,.08),0 6px 18px 0 rgba(0,0,0,.35)}
-.at-top .header.header{box-shadow:none}
-@media (hover:hover){.dark-mode .card:hover{box-shadow:var(--glow),inset 0 0 0 100vmax rgba(255,255,255,.03)}.dark-mode .cal:hover{box-shadow:var(--glow)}}
