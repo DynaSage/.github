@@ -5,7 +5,7 @@
 [![](https://img.shields.io/github/languages/count/DynaSage/DynaSage-Blog?style=flat)](https://github.com/DynaSage/DynaSage-Blog/search?l=shell)‎ ‎
 [![](https://img.shields.io/github/languages/top/DynaSage/DynaSage-Blog?color=light%20green&style=flat)](https://github.com/DynaSage/DynaSage-Blog)‎ ‎ <br>
 
-<a href="https://github.com/DynaSage/.github/blob/main/profile/README.md"><img width="100%" height="auto" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjSsgZvv8yb6aHhQ7o0gnoPJYQhVI8KLwuShiBfFqGnh0F_hjRXYcp8E0pixoGvhBrjgKSLThCQ3zUuPQ6W9RGmdrIPEo1ohpSUa8SGl_FCSxqg_72AUnT_ie0Tft4zsyBnE0T8uuKMZ6VhV8JGPavLLIoNWkQbT8hMoeU7FQhd3AbXtwb0XnEcOG_kgKA/s16000/Untitled%20design(1)%20(1).png" height="175px"/></a>
+<a href="https://github.com/DynaSage/.github/blob/main/profile/README.md"><img width="100%" height="auto" src="https://raw.githubusercontent.com/DynaSage/.github/refs/heads/main/profile/DynaSage-Banner-1500x500.png" height="175px"/></a>
 
 Welcome to DynaSage, your strategic partner in propelling your business to new heights. Our expertise and innovative approaches are designed to unlock your business potential, empowering you to navigate challenges and seize opportunities. At DynaSage, we don't just provide solutions; we craft customized strategies that drive brand evolution and foster sustainable growth. Join us on this journey of transformation, where your success is our ultimate mission.
 
